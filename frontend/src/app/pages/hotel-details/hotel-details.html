@@ -1,0 +1,18 @@
+<main *ngIf="!loading && hotel">
+  <a routerLink="/hotels" class="back">← All Hotels</a>
+  <img class="hero" [src]="hotel.imageUrl" [alt]="hotel.name">
+  <div class="details">
+    <section>
+      <span class="rating">★ {{ hotel.rating }} · {{ hotel.category }}</span>
+      <h1>{{ hotel.name }}</h1>
+      <p class="location">{{ hotel.location }}</p>
+      <p>{{ hotel.description }}</p>
+      <h2>Choose a room</h2>
+      <article class="room" *ngFor="let room of hotel.rooms">
+        <div><h3>{{ room.name }}</h3><p>Up to {{ room.capacity }} guests · {{ room.availableRooms }} rooms available</p></div>
+        <div><strong>₹{{ room.pricePerNight }}</strong><small>/night</small></div>
+        <a [routerLink]="['/booking', hotel.id]" [queryParams]="{roomId: room.id}">Book Now</a>
+      </article>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,20 @@
+<main>
+  <header><a routerLink="/dashboard" class="back">← Dashboard</a><h1>My Bookings</h1></header>
+  <article class="booking" *ngFor="let booking of bookings">
+    <img [src]="booking.hotel.imageUrl" [alt]="booking.hotel.name">
+    <div class="info"><h2>{{ booking.hotel.name }}</h2><p>{{ booking.hotel.location }}</p><p><strong>{{ booking.checkIn }}</strong> to <strong>{{ booking.checkOut }}</strong></p><p>{{ booking.guests }} guest(s) · {{ booking.roomCount }} room(s)</p></div>
+    <div class="status"><span [class.cancelled]="booking.status === 'CANCELLED'">{{ booking.status }}</span><p>₹{{ booking.totalAmount | number:'1.0-0' }}</p><small>{{ booking.paymentStatus }}</small></div>
+    <div class="actions"><button *ngIf="booking.status !== 'CANCELLED'" (click)="selected = booking">Cancel Booking</button><button onclick="window.print()">Print</button></div>
+  </article>
+  <p class="empty" *ngIf="!bookings.length">No bookings found.</p>
+  <div class="modal" *ngIf="selected">
+    <div>
+      <h2>Cancel {{ selected.reference }}?</h2>
+      <p>This action cannot be undone.</p>
+      <label>Cancellation reason<textarea [(ngModel)]="reason"></textarea></label>
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button class="confirm" (click)="cancel()">Confirm Cancellation</button>
+      <button (click)="selected = undefined">Keep Booking</button>
+    </div>
+  </div>
+</main>

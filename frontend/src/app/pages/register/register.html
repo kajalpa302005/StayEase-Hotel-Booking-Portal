@@ -1,0 +1,21 @@
+<div class="register-page">
+  <form class="register-card" (ngSubmit)="register()">
+    <a routerLink="/" class="logo">Stay<span>Ease</span></a>
+    <h1>Create Your Account</h1>
+    <p>Start planning your perfect stay.</p>
+    <label>Full Name</label>
+    <input name="name" [(ngModel)]="name" required placeholder="Enter your full name">
+    <label>Email Address</label>
+    <input type="email" name="email" [(ngModel)]="email" required placeholder="you@example.com">
+    <label>Phone Number</label>
+    <input name="phone" [(ngModel)]="phone" required placeholder="+91 98765 43210">
+    <label>Password</label>
+    <input type="password" name="password" [(ngModel)]="password" required placeholder="Minimum 8 characters">
+    <label>Confirm Password</label>
+    <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder="Re-enter password">
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <button type="submit" [disabled]="loading">{{ loading ? 'Creating account...' : 'Create Account' }}</button>
+    <p class="signin">Already have an account? <a routerLink="/login">Login</a></p>
+  </form>
+</div>

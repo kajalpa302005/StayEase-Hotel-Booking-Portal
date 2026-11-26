@@ -1,0 +1,97 @@
+
+<div class="navbar">
+  <a class="logo" routerLink="/">Stay<span>Ease</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a routerLink="/hotels">Explore Hotels</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a routerLink="/login" class="login-btn">Login</a>
+    <a routerLink="/register" class="register-btn">Sign Up</a>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">YOUR JOURNEY, OUR PRIORITY</span>
+    <h1>Find Your Perfect<br>Stay, <span>Anywhere.</span></h1>
+    <p>Discover exceptional hotels, compare prices and book your perfect getaway with StayEase.</p>
+    <a href="#hotels" class="explore-btn">Explore Hotels →</a>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="search-box">
+    <div>
+      <label>DESTINATION</label>
+      <input type="text" placeholder="Where are you going?">
+    </div>
+    <div>
+      <label>CHECK-IN</label>
+      <input type="date">
+    </div>
+    <div>
+      <label>CHECK-OUT</label>
+      <input type="date">
+    </div>
+    <div>
+      <label>GUESTS</label>
+      <select>
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+      </select>
+    </div>
+    <a class="search-link" routerLink="/hotels">Search Hotels</a>
+  </div>
+</section>
+
+<section class="hotels" id="hotels">
+  <div class="section-heading">
+    <span>HANDPICKED FOR YOU</span>
+    <h2>Discover Beautiful Stays</h2>
+    <p>Explore comfortable stays for every journey.</p>
+  </div>
+
+  <div class="hotel-grid">
+    <article class="hotel-card">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700" alt="Luxury hotel">
+      <div class="hotel-info">
+        <span>★★★★★ Luxury</span>
+        <h3>The Grand Palace</h3>
+        <p>Mumbai, India</p>
+        <h4>₹5,499 <small>/ night</small></h4>
+      </div>
+    </article>
+
+    <article class="hotel-card">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700" alt="Resort">
+      <div class="hotel-info">
+        <span>★★★★★ Premium</span>
+        <h3>Ocean View Resort</h3>
+        <p>Goa, India</p>
+        <h4>₹4,299 <small>/ night</small></h4>
+      </div>
+    </article>
+
+    <article class="hotel-card">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=700" alt="Hotel">
+      <div class="hotel-info">
+        <span>★★★★ Comfort</span>
+        <h3>Royal Comfort Inn</h3>
+        <p>Jaipur, India</p>
+        <h4>₹2,999 <small>/ night</small></h4>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer id="about">
+  <h2>StayEase</h2>
+  <p>Your comfort. Your journey. Our commitment.</p>
+  <p>© 2026 StayEase. All rights reserved.</p>
+</footer>

@@ -1,0 +1,30 @@
+<header class="page-header">
+  <a routerLink="/" class="logo">Stay<span>Ease</span></a>
+  <nav><a routerLink="/">Home</a><a routerLink="/hotels" class="active">Hotels</a><a routerLink="/dashboard">Dashboard</a></nav>
+</header>
+<main>
+  <section class="title"><span>EXPLORE INDIA</span><h1>Find Your Perfect Stay</h1></section>
+  <section class="filters">
+    <input [(ngModel)]="destination" (input)="applyFilters()" placeholder="Destination or hotel">
+    <label>Max price/night ₹{{ maxPrice }}
+      <input type="range" min="1500" max="6000" step="100" [(ngModel)]="maxPrice" (input)="applyFilters()">
+    </label>
+  </section>
+  <p class="loading" *ngIf="loading">Loading hotels...</p>
+  <section class="hotel-grid" *ngIf="!loading">
+    <article class="hotel-card" *ngFor="let hotel of filtered">
+      <img [src]="hotel.imageUrl" [alt]="hotel.name">
+      <div class="content">
+        <span class="rating">★ {{ hotel.rating }}</span>
+        <h2>{{ hotel.name }}</h2>
+        <p class="location">{{ hotel.location }}</p>
+        <p>{{ hotel.description }}</p>
+        <div class="card-footer">
+          <strong *ngIf="hotel.rooms?.length">From ₹{{ hotel.rooms[0].pricePerNight }} <small>/night</small></strong>
+          <a [routerLink]="['/hotels', hotel.id]">View Details</a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <p class="empty" *ngIf="!loading && !filtered.length">No hotels match your search.</p>
+</main>

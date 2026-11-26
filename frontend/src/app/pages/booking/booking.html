@@ -1,0 +1,41 @@
+<main *ngIf="hotel && !confirmation">
+  <a routerLink="/hotels" class="back">← Back to hotels</a>
+  <section class="booking-layout">
+    <form (ngSubmit)="submit()">
+      <h1>Complete Your Booking</h1>
+      <h3>Guest Information</h3>
+      <div class="grid">
+        <label>Guest name<input name="guestName" [(ngModel)]="guestName" required></label>
+        <label>Email<input type="email" name="guestEmail" [(ngModel)]="guestEmail" required></label>
+        <label>Phone<input name="phone" [(ngModel)]="phone" required></label>
+      </div>
+      <h3>Stay Details</h3>
+      <div class="grid">
+        <label>Check-in<input type="date" name="checkIn" [(ngModel)]="checkIn" required></label>
+        <label>Check-out<input type="date" name="checkOut" [(ngModel)]="checkOut" required></label>
+        <label>Guests<input type="number" min="1" name="guests" [(ngModel)]="guests"></label>
+        <label>Rooms<input type="number" min="1" name="roomCount" [(ngModel)]="roomCount"></label>
+      </div>
+      <h3>Payment</h3>
+      <label class="payment"><input type="radio" name="payment" value="CASH_ON_ARRIVAL" [(ngModel)]="paymentMethod"> Cash on Arrival</label>
+      <label class="payment"><input type="radio" name="payment" value="SIMULATED_ONLINE" [(ngModel)]="paymentMethod"> Simulated Online Payment</label>
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button type="submit" [disabled]="loading">{{ loading ? 'Processing...' : 'Confirm Booking' }}</button>
+    </form>
+    <aside>
+      <img [src]="hotel.imageUrl" [alt]="hotel.name">
+      <h2>{{ hotel.name }}</h2><p>{{ hotel.location }}</p>
+      <div *ngIf="room"><strong>{{ room.name }}</strong><p>₹{{ room.pricePerNight }} × {{ nights }} nights × {{ roomCount }} room(s)</p></div>
+      <hr><div class="total"><span>Total incl. 12% taxes</span><strong>₹{{ total | number:'1.0-0' }}</strong></div>
+    </aside>
+  </section>
+</main>
+<section class="confirmation" *ngIf="confirmation">
+  <div class="success-mark">✓</div>
+  <h1>Booking Confirmed</h1>
+  <p>Your booking reference is <strong>{{ confirmation.reference }}</strong></p>
+  <p>{{ confirmation.hotel.name }} · {{ confirmation.checkIn }} to {{ confirmation.checkOut }}</p>
+  <p>Payment: {{ confirmation.paymentStatus }}</p>
+  <button onclick="window.print()">Print Confirmation</button>
+  <a routerLink="/my-bookings">View My Bookings</a>
+</section>

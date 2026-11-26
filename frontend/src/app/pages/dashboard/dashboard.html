@@ -1,0 +1,27 @@
+<main>
+  <aside>
+    <a routerLink="/" class="logo">Stay<span>Ease</span></a>
+    <nav>
+      <a routerLink="/dashboard" class="active">Dashboard</a>
+      <a routerLink="/hotels">Search Hotels</a>
+      <a routerLink="/my-bookings">My Bookings</a>
+    </nav>
+    <button (click)="logout()">Logout</button>
+  </aside>
+  <section class="content">
+    <h1>Welcome back, {{ user?.name }}</h1>
+    <div class="stats">
+      <article><span>Total Bookings</span><strong>{{ bookings.length }}</strong></article>
+      <article><span>Upcoming</span><strong>{{ upcoming.length }}</strong></article>
+      <article><span>Cancelled</span><strong>{{ cancelled.length }}</strong></article>
+    </div>
+    <h2>Recent Activity</h2>
+    <div class="recent" *ngIf="bookings.length">
+      <article *ngFor="let booking of bookings.slice(0,5)">
+        <div><h3>{{ booking.hotel.name }}</h3><p>{{ booking.checkIn }} to {{ booking.checkOut }}</p></div>
+        <strong>{{ booking.status }}</strong>
+      </article>
+    </div>
+    <p *ngIf="!bookings.length" class="empty">No bookings yet. <a routerLink="/hotels">Explore hotels</a></p>
+  </section>
+</main>
